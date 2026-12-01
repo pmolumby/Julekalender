@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julekalender 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cinzel:wght@500;700&display=swap">
+<style>
+:root{--g1:#0b2a1c;--g2:#144030;--g3:#1d5a41;--bur:#5b0f1e;--red:#9d1c2b;--gold:#d8b45a;--gold2:#f2dc9b;--cream:#f6ecd6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:"Cormorant Garamond",Georgia,serif;
+background:radial-gradient(ellipse at 50% 0%,#1f6347 0%,var(--g2) 38%,var(--g1) 100%) fixed;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.55;animation:fall linear infinite;text-shadow:0 0 6px rgba(255,255,255,.6)}
+@keyframes fall{to{transform:translate3d(30px,110vh,0) rotate(360deg)}}
+.wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:28px 16px 56px}
+header{text-align:center;margin-bottom:28px}
+.garland{font-size:26px;letter-spacing:6px;color:var(--g3);filter:drop-shadow(0 0 4px #0a3)}
+h1{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(30px,6.5vw,58px);margin:6px 0 4px;letter-spacing:.06em;
+background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a8812f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 18px rgba(216,180,90,.25)}
+.sub{font-size:clamp(18px,3.4vw,26px);font-style:italic;color:var(--cream);opacity:.9;margin:0}
+.rule{width:140px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(6,1fr);gap:16px}}
+.door{position:relative;aspect-ratio:1/1.08;perspective:700px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.face{position:absolute;inset:0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:left center;
+transition:transform .7s cubic-bezier(.4,.1,.2,1),box-shadow .3s,filter .3s;border:2px solid var(--gold);
+box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 0 0 4px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.18)}
+.door.c0 .face{background:linear-gradient(145deg,#7a1424,var(--bur))}
+.door.c1 .face{background:linear-gradient(145deg,#1c6648,#0f3d2a)}
+.door.c2 .face{background:linear-gradient(145deg,#b62a39,var(--red) 50%,#7d1523)}
+.face::before{content:"";position:absolute;inset:7px;border:1px solid rgba(242,220,155,.45);border-radius:4px}
+.face::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:rgba(216,180,90,.28)}
+.num{position:relative;z-index:1;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(22px,5.4vw,36px);color:var(--gold2);text-shadow:0 2px 4px rgba(0,0,0,.6);
+background:rgba(0,0,0,.18);border-radius:50%;width:1.9em;height:1.9em;display:flex;align-items:center;justify-content:center;border:1px solid rgba(216,180,90,.6)}
+.knob{position:absolute;right:9px;top:50%;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--gold2),#8a6a22);z-index:2}
+.back{position:absolute;inset:0;border-radius:8px;background:radial-gradient(circle,#fff3c4,#a07f2d 80%);opacity:.0;transition:opacity .4s}
+.door.swing .face{transform:rotateY(-110deg)}
+.door.swing .back{opacity:1}
+.door.locked{cursor:not-allowed}
+.door.locked .face{filter:grayscale(.55) brightness(.55)}
+.lock{position:absolute;bottom:6px;font-size:14px;z-index:3;opacity:.95}
+.door.today .face{box-shadow:0 0 0 2px var(--gold2),0 0 22px 4px rgba(242,220,155,.55),0 6px 14px rgba(0,0,0,.45);animation:pulse 2.6s ease-in-out infinite}
+.door.today .face{filter:brightness(1.12)}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--gold2),0 0 34px 8px rgba(242,220,155,.8),0 6px 14px rgba(0,0,0,.45)}}
+.door:not(.locked):hover .face{transform:rotateY(-14deg)}
+.door.swing:hover .face{transform:rotateY(-110deg)}
+.door:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
+.seen{position:absolute;top:5px;left:7px;z-index:3;font-size:13px;color:var(--gold2);text-shadow:0 0 6px rgba(242,220,155,.9)}
+.sheen{position:absolute;inset:0;border-radius:8px;overflow:hidden;z-index:2;pointer-events:none}
+.door.today .sheen::after{content:"";position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{60%,100%{left:130%}}
+.note{text-align:center;margin-top:30px;font-size:18px;opacity:.75;font-style:italic}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(4,18,11,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));animation:fadein .6s ease both;overflow:auto}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.panel{width:100%;max-width:880px;background:linear-gradient(160deg,#16482f,#0c2a1b);border:2px solid var(--gold);border-radius:12px;padding:18px;
+box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 40px rgba(216,180,90,.15);animation:rise .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
+.ph h2{margin:0;font-family:Cinzel,Georgia,serif;font-size:clamp(18px,3.6vw,26px);color:var(--gold2);letter-spacing:.05em}
+.close{background:linear-gradient(145deg,var(--red),var(--bur));color:var(--cream);border:1px solid var(--gold);border-radius:999px;padding:9px 18px;font:600 18px "Cormorant Garamond",Georgia,serif;cursor:pointer;white-space:nowrap}
+.close:hover{filter:brightness(1.2)}
+.video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;border:1px solid rgba(216,180,90,.5)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.alt{margin-top:14px;text-align:center;font-size:18px}
+.btn{display:inline-block;margin-top:6px;padding:10px 22px;border-radius:999px;border:1px solid var(--gold);color:var(--g1);text-decoration:none;font-weight:700;
+background:linear-gradient(180deg,var(--gold2),var(--gold));font-size:18px}
+.err{padding:30px 18px;text-align:center;background:rgba(91,15,30,.5);border-radius:8px;border:1px solid var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+(function(){
+var h=React.createElement, useState=React.useState, useEffect=React.useEffect;
+
+/* Fast, hardkodet fordeling: indeks 0 = luke 1 ... indeks 23 = luke 24. Skal aldri stokkes. */
+var VIDEOS=Object.freeze([
+{t:"yt",id:"n7GklAJOoHo"},{t:"yt",id:"l0VrScQB56s"},{t:"yt",id:"56UTH_hLQqU"},{t:"yt",id:"57PlVm7hALA"},
+{t:"yt",id:"oY5aLI2KDG0"},{t:"yt",id:"bLqRbVWuVXk"},{t:"yt",id:"9NTsR0p8zXo"},{t:"yt",id:"-bO7gsAMg7s"},
+{t:"yt",id:"9-GRzu6zbS0"},{t:"yt",id:"Bzi0dOXcLfo"},{t:"yt",id:"VwL-EFrjnGM"},{t:"yt",id:"LnFKCOqZMYA"},
+{t:"yt",id:"zsSk24QaB0Q"},{t:"yt",id:"CnNo2LYiwVw"},{t:"yt",id:"LOpf1YpGOOM"},{t:"yt",id:"Nl_eJ-zdLrA"},
+{t:"yt",id:"NwneLmoO6gk"},{t:"yt",id:"zwceU1zFDBs"},{t:"yt",id:"m4BJSbZFyHM"},{t:"yt",id:"Zkf5SSdfQYA"},
+{t:"yt",id:"q7ltROM3_pg"},{t:"nrk",id:"MUHH70008221",url:"https://tv.nrk.no/serie/feeden/sesong/1/episode/MUHH70008221"},
+{t:"yt",id:"7lAtSZt5B8Y"},{t:"yt",id:"lIuORgE-XRA"}
+]);
+
+/* Dato i Europe/Oslo som tall ÅÅÅÅMMDD */
+var fmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"});
+function osloDate(){var o={};fmt.formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});return +o.year*10000+ +o.month*100+ +o.day}
+function unlocked(n,now){return now>=20261200+n}
+
+var KEY="julekalender2026:opened";
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+
+function ytUrl(id){return "https://www.youtube.com/watch?v="+id}
+function ytEmbed(id){return "https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1&autoplay=0&start=0"}
+function nrkEmbed(id){return "https://tv.nrk.no/embed/"+id}
+
+var Boundary=(function(){
+  function B(p){React.Component.call(this,p);this.state={e:false}}
+  B.prototype=Object.create(React.Component.prototype);
+  B.getDerivedStateFromError=function(){return {e:true}};
+  B.prototype.render=function(){return this.state.e?this.props.fallback:this.props.children};
+  return B})();
+
+function Player(p){
+  var v=p.v, open=v.t==="nrk"?v.url:ytUrl(v.id);
+  var src=v.t==="nrk"?nrkEmbed(v.id):ytEmbed(v.id);
+  var provider=v.t==="nrk"?"NRK":"YouTube";
+  var fb=h("div",{className:"err"},h("p",null,"Beklager, videoen kunne ikke vises her."),
+    h("a",{className:"btn",href:open,target:"_blank",rel:"noopener noreferrer"},"Åpne hos "+provider));
+  return h(Boundary,{fallback:fb},
+    h("div",{className:"alt",style:{marginTop:"6px"}},h("p",{style:{fontSize:"22px",margin:"0 0 10px"}},"Luken din er klar. Videoen åpnes hos "+provider+"."),h("a",{className:"btn",href:open,target:"_blank",rel:"noopener noreferrer"},"▶ Åpne videoen")),
+    v.t==="nrk"?h("p",{className:"alt",style:{color:"var(--gold2)",fontStyle:"italic"}},"✦ Spol til 13:00 i episoden."):null,
+    h("div",{className:"alt",style:{opacity:.8,fontSize:"16px"}},"Lenken åpnes i en ny fane.",
+      null));
+}
+
+function Modal(p){
+  useEffect(function(){
+    function k(e){if(e.key==="Escape")p.onClose()}
+    window.addEventListener("keydown",k);
+    var o=document.body.style.overflow;document.body.style.overflow="hidden";
+    return function(){window.removeEventListener("keydown",k);document.body.style.overflow=o}
+  },[]);
+  return h("div",{className:"overlay",role:"dialog","aria-modal":"true","aria-label":"Luke "+p.n,onClick:function(e){if(e.target===e.currentTarget)p.onClose()}},
+    h("div",{className:"panel"},
+      h("div",{className:"ph"},h("h2",null,"Luke "+p.n+" · "+p.n+". desember"),
+        h("button",{className:"close",onClick:p.onClose,autoFocus:true},"Lukk ✕")),
+      h(Player,{v:VIDEOS[p.n-1],n:p.n})));
+}
+
+function Door(p){
+  var n=p.n, locked=!p.open, cls="door c"+(n%3)+(locked?" locked":"")+(p.today?" today":"")+(p.swing?" swing":"");
+  return h("button",{className:cls,disabled:false,"aria-disabled":locked,
+    "aria-label":locked?"Luke "+n+", låst":"Åpne luke "+n,
+    onClick:function(){if(!locked)p.onPick(n)}},
+    h("div",{className:"back"}),
+    h("div",{className:"face"},h("span",{className:"num"},n),h("span",{className:"knob"}),locked?h("span",{className:"lock"},"🔒"):null),
+    h("div",{className:"sheen"}),
+    p.seen&&!locked?h("span",{className:"seen","aria-label":"Besøkt"},"✦"):null);
+}
+
+function App(){
+  var _a=useState(osloDate()), now=_a[0], setNow=_a[1];
+  var _b=useState(load), seen=_b[0], setSeen=_b[1];
+  var _c=useState(null), swing=_c[0], setSwing=_c[1];
+  var _d=useState(null), modal=_d[0], setModal=_d[1];
+  useEffect(function(){var t=setInterval(function(){setNow(osloDate())},15000);
+    function vis(){setNow(osloDate())}document.addEventListener("visibilitychange",vis);
+    return function(){clearInterval(t);document.removeEventListener("visibilitychange",vis)}},[]);
+  function pick(n){
+    if(!unlocked(n,osloDate()))return;
+    setSwing(n);
+    setTimeout(function(){
+      setSeen(function(s){if(s.indexOf(n)>-1)return s;var x=s.concat([n]);save(x);return x});
+      setModal(n);setSwing(null);
+    },650);
+  }
+  var doors=[];
+  for(var i=1;i<=24;i++)doors.push(h(Door,{key:i,n:i,open:unlocked(i,now),today:now===20261200+i,swing:swing===i,seen:seen.indexOf(i)>-1,onPick:pick}));
+  return h("div",{className:"wrap"},
+    h("header",null,h("div",{className:"garland","aria-hidden":"true"},"❄ ✦ ❄ ✦ ❄"),
+      h("h1",null,"Julekalender 2026"),h("p",{className:"sub"},"24 dager med overraskelser"),h("div",{className:"rule"})),
+    h("main",{className:"grid"},doors),
+    h("p",{className:"note"},"Hver luke åpnes ved midnatt norsk tid. God jul! 🎄"),
+    modal?h(Modal,{n:modal,onClose:function(){setModal(null)}}):null);
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+
+/* Snøfall */
+var s=document.getElementById("snow"),ch=["❄","❅","❆","·"];
+for(var i=0;i<28;i++){var f=document.createElement("span");f.className="flake";f.textContent=ch[i%4];
+  f.style.left=Math.random()*100+"%";f.style.fontSize=(10+Math.random()*16)+"px";
+  f.style.animationDuration=(12+Math.random()*18)+"s";f.style.animationDelay=(-Math.random()*30)+"s";s.appendChild(f)}
+})();
+</script>
+</body>
+</html>
